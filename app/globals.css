@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #121212;
+  --bg-secondary: #0f172a;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e7eb;
+  --accent-blue: #2563eb;
+  --accent-green: #10b981;
+}
+
+/* System fonts only - no external font loading */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Niveau 3 - Sobriété (Default) - Noir et blanc, texte seul */
+body.sobriety-mode {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body.sobriety-mode * {
+  transition: none !important;
+  animation: none !important;
+  background-image: none !important;
+}
+
+body.sobriety-mode .glass-effect {
+  background: #1a1a1a;
+  backdrop-filter: none;
+  border: 1px solid #333333;
+}
+
+/* Niveau 2 - Équilibré (Eco) - Mode sombre optimisé */
+body.eco-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+body.eco-mode * {
+  transition: none !important;
+  animation: none !important;
+}
+
+body.eco-mode .glass-effect {
+  background: #1e293b;
+  backdrop-filter: none;
+  border: 1px solid #334155;
+}
+
+/* Niveau 1 - Performance Max - Gradients, animations, glassmorphism */
+body.performance-mode {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  background-attachment: fixed;
+}
+
+body.performance-mode * {
+  transition: all 0.3s ease;
+}
+
+/* Glassmorphism for Performance Mode */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.sobriety-mode .glass-effect,
+body.eco-mode .glass-effect {
+  background: #1e293b;
+  backdrop-filter: none;
+  border: 1px solid #334155;
+}
+
+/* Mode Essentiel - Interface ultra-simplifiée */
+body.essential-mode {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.essential-mode * {
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.essential-mode .glass-effect {
+  background: #f0f0f0;
+  border: 2px solid #000000;
+}
+
+/* Accessibility: High Contrast */
+body.high-contrast {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body.high-contrast * {
+  border-color: #ffffff !important;
+}
+
+/* Accessibility: Dyslexic Font */
+body.dyslexic-font {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+  letter-spacing: 0.1em;
+  word-spacing: 0.2em;
+}
+
+/* Font Size Overrides */
+body.font-size-large {
+  font-size: 1.25rem;
+}
+
+body.font-size-xlarge {
+  font-size: 1.5rem;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Transitions entre modes */
+body.performance-mode * {
+  transition: all 0.3s ease;
+}
+
+body.eco-mode * {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.sobriety-mode * {
+  transition: none;
+}
+
+/* Keyboard focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+body.sobriety-mode *:focus-visible,
+body.eco-mode *:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
